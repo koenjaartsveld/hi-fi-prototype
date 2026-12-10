@@ -1,19 +1,13 @@
-# Hi-fi prototype
+# Figma Make and Code Layers files
 
-Repository for the Jammed high-fidelity prototype.
+This directory contains scripts, configuration, and generated files that Figma
+Make and Code Layers use to install dependencies, run your app, build previews,
+and publish your site.
 
-## Current status
+Commit this directory to your repository so Figma Make and Code Layers can reuse
+it the next time this repository is imported and start your preview server right
+away, without setting up the project from scratch.
 
-The Stage1 Figma Make export (`Stage1.zip`) has been inspected locally. Its contents are a Vite/React-configured project with the prototype UI and behaviour contained in the root `index.html`; there is no separate `src/` directory.
-
-**The project files have not yet been committed to this repository.** This README is the only file currently committed. The source archive is being checked before import so the repository baseline is not misrepresented.
-
-## Export contents
-
-- `.figma/` Make helper scripts and configuration
-- `index.html` prototype UI, CSS and JavaScript
-- `package.json` and `pnpm-lock.yaml`
-- `vite.config.ts`
-- `.gitignore`, `.gitattributes`, and `.mise.toml`
-
-No API keys or obvious credentials were found in the initial scan. Build verification has not yet been performed.
+To learn more about these files, see
+[Use Git with Figma Make and code layers](https://help.figma.com/hc/en-us/articles/44220165255063-Use-Git-with-Figma-Make-and-code-layers#h_01M5X47F86RN1RW0F8565KZHB8)
+in the Figma Help Center.
