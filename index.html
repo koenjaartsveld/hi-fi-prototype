@@ -122,9 +122,9 @@ if(validItems.length){
 html+=day.items.map((item,i)=>({item,i})).filter(x=>x.item.name.trim()&&x.item.from.trim()&&x.item.to.trim()&&x.item.start.trim()&&x.item.end.trim()&&x.item.name.toLowerCase()!=='lunch').map(({item,i})=>{const disrupted=routineDay===3&&i===0&&item.name.toLowerCase().includes('home');return '<div class="routine-trip"><h2>'+item.name+'</h2><p class="muted">'+item.from+' → '+item.to+' · arrive by '+item.end+'</p><div class="routine-time">'+item.start+' → '+item.end+'</div>'+(disrupted?'<p class="routine-disruption">DISRUPTED · Metro Green line suspended</p><button class="primary" onclick="go(\'compare\')">Find alternatives</button>':'')+'<button class="home-secondary" onclick="go(\'editroutine\')">Edit planned activity</button></div>';}).join('');
 const otherActivities=day.items.map((item,i)=>({item,i})).filter(x=>x.item.name.trim()&&x.item.name.toLowerCase()==='lunch');if(otherActivities.length)html+='<p class="routine-count">Other activities</p>'+otherActivities.map(({item})=>'<div class="routine-empty"><strong>'+item.start+' · '+item.name+'</strong><p style="margin:6px 0 0">'+item.from+' → '+item.to+' · until '+item.end+'</p><button class="textbtn" onclick="go(\'editroutine\')">Edit activity</button></div>').join('');
 }else{
-html+='<div class="routine-empty"><p>No planned trips for this day. Add an activity if you have somewhere to be.</p></div>';
+html+='<div class="routine-empty"><p>No planned trips for this day. Add a planned activity if you have somewhere to be.</p></div>';
 }
-html+='<button class="tonal routine-edit-add" onclick="go(\'editroutine\')">Edit routine</button><button class="primary routine-edit-add" onclick="addRoutineActivity()">Add an activity</button><button class="primary routine-add" onclick="go(\'newtrip\')">Start a new trip</button>';
+html+='<button class="tonal routine-edit-add" onclick="go(\'editroutine\')">Edit routine</button><button class="primary routine-edit-add" onclick="addRoutineActivity()">Add a planned activity</button><button class="primary routine-add" onclick="go(\'newtrip\')">Start a new trip</button>';
 }else{
 html+='<p class="routine-count">Your week · 23–29 November</p><div class="card"><h2>Planned activities</h2>'+routineDays.map((d,i)=>'<button class="setting" style="display:block;width:100%;text-align:left;border:0;background:transparent" onclick="routineDay='+i+';routineView=\'day\';render()"><strong>'+shortDays[i]+' '+dayNumbers[i]+' · '+d.items.filter(x=>x.name.trim()&&x.from.trim()&&x.to.trim()&&x.start.trim()&&x.end.trim()).length+' '+(d.items.filter(x=>x.name.trim()&&x.from.trim()&&x.to.trim()&&x.start.trim()&&x.end.trim()).length===1?'activity':'activities')+'</strong><span>'+ (d.items.some(x=>x.name.trim()&&x.from.trim()&&x.to.trim()&&x.start.trim()&&x.end.trim())?d.items.filter(x=>x.name.trim()&&x.from.trim()&&x.to.trim()&&x.start.trim()&&x.end.trim()).map(x=>x.start+' '+x.name).join(' · '):'No planned trips')+(i===3?' · disruption detected':'')+'</span></button>').join('')+'</div>';
 }
@@ -166,7 +166,7 @@ render();
 function editroutine(){
 const day=routineDays[routineDay];
 let html='<p class="date">Update your routine · '+day.date+'</p>';
-if(!day.items.length)html+='<p class="muted" style="margin:0 0 16px">No activities planned yet. Add one to start building this day.</p>';
+if(!day.items.length)html+='<p class="muted" style="margin:0 0 16px">No activities planned yet. Add a planned activity to start building this day.</p>';
 day.items.forEach((item,i)=>{
 html+='<div class="card"><div class="row between"><h2>Activity '+(i+1)+'</h2><button class="textbtn" onclick="removeRoutineActivity('+i+')">Remove</button></div>';
 html+='<div class="field"><label>Activity name</label><input id="routine-'+i+'-name" value="'+item.name+'"></div>';
@@ -174,7 +174,7 @@ html+='<div class="field"><label>From / location</label><input id="routine-'+i+'
 html+='<div class="field"><label>To / destination</label><input id="routine-'+i+'-to" value="'+item.to+'"></div>';
 html+='<div class="row"><div class="field" style="flex:1"><label>Start time</label><input id="routine-'+i+'-start" type="time" value="'+item.start+'"></div><div class="field" style="flex:1"><label>End / arrival</label><input id="routine-'+i+'-end" type="time" value="'+item.end+'"></div></div></div>';
 });
-html+='<button class="tonal routine-edit-add" onclick="addRoutineActivity()">Add an activity</button><button class="primary" style="width:100%" onclick="saveRoutine()">Save routine</button><p class="footnote">Changes are saved in this browser and reflected in both Day and Week views.</p>';
+html+='<button class="tonal routine-edit-add" onclick="addRoutineActivity()">Add a planned activity</button><button class="primary" style="width:100%" onclick="saveRoutine()">Save routine changes</button><p class="footnote">Changes are saved in this browser and reflected in both Day and Week views.</p>';
 return html;
 }
 function saveRoutine(){
