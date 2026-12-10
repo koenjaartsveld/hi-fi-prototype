@@ -1,18 +1,19 @@
 # Hi-fi prototype
 
-Initial source baseline exported from the Figma Make project **Stage1** on 10 December 2026.
+Repository for the Jammed high-fidelity prototype.
 
-This repository preserves the supplied export as-is. The current export is a small Vite/React-configured project whose prototype UI and behaviour are contained in the root `index.html`; it does not contain a separate `src/` directory.
+## Current status
 
-## Run locally
+The Stage1 Figma Make export (`Stage1.zip`) has been inspected locally. Its contents are a Vite/React-configured project with the prototype UI and behaviour contained in the root `index.html`; there is no separate `src/` directory.
 
-Install dependencies with `pnpm install`, then start the development server with `pnpm dev`.
+**The project files have not yet been committed to this repository.** This README is the only file currently committed. The source archive is being checked before import so the repository baseline is not misrepresented.
 
-Build verification has not yet been performed as part of this initial import.
+## Export contents
 
-## Baseline notes
+- `.figma/` Make helper scripts and configuration
+- `index.html` prototype UI, CSS and JavaScript
+- `package.json` and `pnpm-lock.yaml`
+- `vite.config.ts`
+- `.gitignore`, `.gitattributes`, and `.mise.toml`
 
-- Source: Figma Make project `Stage1`
-- Export archive: `Stage1.zip`
-- Initial import: 10 December 2026
-- No live calendar, transport-provider, GPS, or location-tracking integrations are implied by this prototype export.
+No API keys or obvious credentials were found in the initial scan. Build verification has not yet been performed.
