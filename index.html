@@ -116,17 +116,17 @@ let html='<p class="date">'+day.date+' · 2026</p><div class="toggle"><button cl
 if(routineView==='day'){
 html+='<div class="routine-date-nav"><button class="pill" aria-label="Previous day" onclick="routineDay=Math.max(0,routineDay-1);render()" '+(routineDay===0?'disabled':'')+'>‹</button><div class="routine-date-current">'+shortDays[routineDay]+', '+dateLabel+'</div><button class="pill" aria-label="Next day" onclick="routineDay=Math.min(6,routineDay+1);render()" '+(routineDay===6?'disabled':'')+'>›</button></div>';
 html+='<div class="routine-days">'+routineDays.map((d,i)=>'<button class="routine-day '+(i===routineDay?'active':'')+'" aria-label="'+d.date+'" aria-pressed="'+(i===routineDay)+'" onclick="routineDay='+i+';render()"><span>'+shortDays[i]+'</span><strong>'+dayNumbers[i]+'</strong></button>').join('')+'</div>';
-const trips=day.items.filter(item=>item.name.toLowerCase()!=='lunch');
+const validItems=day.items.filter(item=>item.name.trim()&&item.from.trim()&&item.to.trim()&&item.start.trim()&&item.end.trim());const trips=validItems.filter(item=>item.name.toLowerCase()!=='lunch');
 html+='<p class="routine-count">'+trips.length+' planned '+(trips.length===1?'trip':'trips')+'</p>';
-if(day.items.length){
-html+=day.items.map((item,i)=>({item,i})).filter(x=>x.item.name.toLowerCase()!=='lunch').map(({item,i})=>{const disrupted=routineDay===3&&i===0&&item.name.toLowerCase().includes('home');return '<div class="routine-trip"><h2>'+item.name+'</h2><p class="muted">'+item.from+' → '+item.to+' · arrive by '+item.end+'</p><div class="routine-time">'+item.start+' → '+item.end+'</div>'+(disrupted?'<p class="routine-disruption">DISRUPTED · Metro Green line suspended</p><button class="primary" onclick="go(\'compare\')">Find alternatives</button>':'')+'<button class="home-secondary" onclick="go(\'editroutine\')">Edit planned activity</button></div>';}).join('');
-const otherActivities=day.items.map((item,i)=>({item,i})).filter(x=>x.item.name.toLowerCase()==='lunch');if(otherActivities.length)html+='<p class="routine-count">Other activities</p>'+otherActivities.map(({item})=>'<div class="routine-empty"><strong>'+item.start+' · '+item.name+'</strong><p style="margin:6px 0 0">'+item.from+' → '+item.to+' · until '+item.end+'</p><button class="textbtn" onclick="go(\'editroutine\')">Edit activity</button></div>').join('');
+if(validItems.length){
+html+=day.items.map((item,i)=>({item,i})).filter(x=>x.item.name.trim()&&x.item.from.trim()&&x.item.to.trim()&&x.item.start.trim()&&x.item.end.trim()&&x.item.name.toLowerCase()!=='lunch').map(({item,i})=>{const disrupted=routineDay===3&&i===0&&item.name.toLowerCase().includes('home');return '<div class="routine-trip"><h2>'+item.name+'</h2><p class="muted">'+item.from+' → '+item.to+' · arrive by '+item.end+'</p><div class="routine-time">'+item.start+' → '+item.end+'</div>'+(disrupted?'<p class="routine-disruption">DISRUPTED · Metro Green line suspended</p><button class="primary" onclick="go(\'compare\')">Find alternatives</button>':'')+'<button class="home-secondary" onclick="go(\'editroutine\')">Edit planned activity</button></div>';}).join('');
+const otherActivities=day.items.map((item,i)=>({item,i})).filter(x=>x.item.name.trim()&&x.item.name.toLowerCase()==='lunch');if(otherActivities.length)html+='<p class="routine-count">Other activities</p>'+otherActivities.map(({item})=>'<div class="routine-empty"><strong>'+item.start+' · '+item.name+'</strong><p style="margin:6px 0 0">'+item.from+' → '+item.to+' · until '+item.end+'</p><button class="textbtn" onclick="go(\'editroutine\')">Edit activity</button></div>').join('');
 }else{
-html+='<div class="routine-empty"><p>No planned trips for this day. Add an activity if you have somewhere to be.</p><button class="home-secondary" onclick="addRoutineActivity()">Add an activity</button></div>';
+html+='<div class="routine-empty"><p>No planned trips for this day. Add an activity if you have somewhere to be.</p></div>';
 }
-html+='<button class="primary routine-add" onclick="go(\'newtrip\')">Start a new trip</button>';
+html+='<button class="tonal routine-edit-add" onclick="go(\'editroutine\')">Edit routine</button><button class="primary routine-edit-add" onclick="addRoutineActivity()">Add an activity</button><button class="primary routine-add" onclick="go(\'newtrip\')">Start a new trip</button>';
 }else{
-html+='<p class="routine-count">Your week · 23–29 November</p><div class="card"><h2>Planned activities</h2>'+routineDays.map((d,i)=>'<button class="setting" style="display:block;width:100%;text-align:left;border:0;background:transparent" onclick="routineDay='+i+';routineView=\'day\';render()"><strong>'+shortDays[i]+' '+dayNumbers[i]+' · '+d.items.length+' '+(d.items.length===1?'activity':'activities')+'</strong><span>'+ (d.items.length?d.items.map(x=>x.start+' '+x.name).join(' · '):'No planned trips')+(i===3?' · disruption detected':'')+'</span></button>').join('')+'</div>';
+html+='<p class="routine-count">Your week · 23–29 November</p><div class="card"><h2>Planned activities</h2>'+routineDays.map((d,i)=>'<button class="setting" style="display:block;width:100%;text-align:left;border:0;background:transparent" onclick="routineDay='+i+';routineView=\'day\';render()"><strong>'+shortDays[i]+' '+dayNumbers[i]+' · '+d.items.filter(x=>x.name.trim()&&x.from.trim()&&x.to.trim()&&x.start.trim()&&x.end.trim()).length+' '+(d.items.filter(x=>x.name.trim()&&x.from.trim()&&x.to.trim()&&x.start.trim()&&x.end.trim()).length===1?'activity':'activities')+'</strong><span>'+ (d.items.some(x=>x.name.trim()&&x.from.trim()&&x.to.trim()&&x.start.trim()&&x.end.trim())?d.items.filter(x=>x.name.trim()&&x.from.trim()&&x.to.trim()&&x.start.trim()&&x.end.trim()).map(x=>x.start+' '+x.name).join(' · '):'No planned trips')+(i===3?' · disruption detected':'')+'</span></button>').join('')+'</div>';
 }
 html+='<p class="footnote">Sample date range: 23–29 November 2026. Historical plans do not confirm actual travel.</p>';
 return html;
@@ -146,12 +146,29 @@ function saveOnboardingChoices(){try{localStorage.setItem('jammed-onboarding-cho
 function toggleOnboardingChoice(key){onboardingChoices[key]=!onboardingChoices[key];saveOnboardingChoices();render();}
 function settings(){const calendarStatus=onboardingChoices.calendar?'Connected · demonstration account':'Not connected · sample routine only';const locationStatus=onboardingChoices.location?'On · simulated while using Jammed':'Off · no live tracking';const notificationStatus=onboardingChoices.notifications?'On · simulated; no push notifications':'Off · no push notifications';return `<p class="date">Make Jammed work around your priorities.</p><div class="card"><h2>Route preferences</h2><p>Drag the criteria into your preferred order. Your first priority is considered first when comparing routes.</p><div class="small" style="margin:12px 0">1 = highest priority</div>${priorityOrder.map((key,i)=>`<div class="choice" draggable="true" data-priority="${key}" ondragstart="draggingPriority='${key}';event.dataTransfer.effectAllowed='move';event.dataTransfer.setData('text/plain','${key}')" ondragover="event.preventDefault();event.dataTransfer.dropEffect='move'" ondrop="dropPriority(event,'${key}')"><span aria-hidden="true" style="color:var(--muted);font-size:20px;cursor:grab">⠿</span><strong style="flex:1;font-weight:500">${i+1}. ${priorityNames[key]}</strong><button class="pill" style="padding:6px 10px" aria-label="Move ${priorityNames[key]} up" onclick="movePriority(${i},${i-1})" ${i===0?'disabled':''}>↑</button><button class="pill" style="padding:6px 10px" aria-label="Move ${priorityNames[key]} down" onclick="movePriority(${i},${i+1})" ${i===2?'disabled':''}>↓</button></div>`).join('')}<button class="tonal" style="margin-top:12px" onclick="savePriorities()">Save preferences</button></div><div class="card"><h2>Google Calendar</h2><div class="setting"><strong>Connection status</strong><span>${calendarStatus}</span></div><p class="small">Sample events inform planned journeys. No real calendar is accessed or synchronized.</p><button class="tonal" onclick="toggleOnboardingChoice('calendar')">${onboardingChoices.calendar?'Disconnect demonstration account':'Connect demonstration account'}</button></div><div class="card"><h2>Permissions and access</h2><div class="setting"><strong>Location sharing</strong><span>${locationStatus}</span></div><p class="small">Optional. This setting is simulated; the prototype never accesses or tracks your device location.</p><button class="tonal" onclick="toggleOnboardingChoice('location')">${onboardingChoices.location?'Turn location off':'Turn location on · simulated'}</button><div class="setting" style="margin-top:16px"><strong>Notifications</strong><span>${notificationStatus}</span></div><p class="small">The intended app could warn you about journey changes. This prototype does not send notifications.</p><button class="tonal" onclick="toggleOnboardingChoice('notifications')">${onboardingChoices.notifications?'Turn notifications off':'Turn notifications on · simulated'}</button></div><div class="card"><h2>Prototype mode</h2><p>Connections, permissions and transport information are simulated. No location tracking or push notifications are active.</p></div>`}
 function newtrip(){return `<p class="date">Plan an unexpected journey</p><div class="card"><div class="field"><label>From</label><input value="Anjos" id="from"></div><div class="field"><label>To</label><input placeholder="Where do you need to go?" id="to"></div><div class="row"><div class="field" style="flex:1"><label>Leave at</label><input type="time" value="08:10"></div><div class="field" style="flex:1"><label>Arrive by</label><input type="time" value="09:00"></div></div><div class="field"><label>Travel date</label><input type="date" value="2026-11-26"></div><button class="primary" style="width:100%" onclick="if(!document.getElementById('to').value.trim()){toast('Add a destination to compare routes.')}else{toast('Example routes prepared.');selected='bike';go('compare')}">Compare travel options</button></div><p class="footnote">This planner uses sample route data. It does not query live transport services or calculate a real route.</p>`}
+function captureRoutineEditor(){
+const day=routineDays[routineDay];
+for(let i=0;i<day.items.length;i++){
+const get=id=>document.getElementById('routine-'+i+'-'+id);
+if(get('name'))day.items[i]={name:get('name').value.trim(),from:get('from').value.trim(),to:get('to').value.trim(),start:get('start').value.trim(),end:get('end').value.trim()};
+}
+}
+function addRoutineActivity(){
+if(current==='editroutine')captureRoutineEditor();
+routineDays[routineDay].items.push({name:'',from:'',to:'',start:'',end:''});
+if(current!=='editroutine')go('editroutine');else render();
+}
+function removeRoutineActivity(index){
+captureRoutineEditor();
+routineDays[routineDay].items.splice(index,1);
+render();
+}
 function editroutine(){
 const day=routineDays[routineDay];
 let html='<p class="date">Update your routine · '+day.date+'</p>';
 if(!day.items.length)html+='<p class="muted" style="margin:0 0 16px">No activities planned yet. Add one to start building this day.</p>';
 day.items.forEach((item,i)=>{
-html+='<div class="card"><h2>Activity '+(i+1)+'</h2>';
+html+='<div class="card"><div class="row between"><h2>Activity '+(i+1)+'</h2><button class="textbtn" onclick="removeRoutineActivity('+i+')">Remove</button></div>';
 html+='<div class="field"><label>Activity name</label><input id="routine-'+i+'-name" value="'+item.name+'"></div>';
 html+='<div class="field"><label>From / location</label><input id="routine-'+i+'-from" value="'+item.from+'"></div>';
 html+='<div class="field"><label>To / destination</label><input id="routine-'+i+'-to" value="'+item.to+'"></div>';
@@ -165,7 +182,7 @@ const day=routineDays[routineDay],updated=[];
 for(let i=0;i<day.items.length;i++){
 const get=id=>document.getElementById('routine-'+i+'-'+id).value.trim();
 const name=get('name'),from=get('from'),to=get('to'),start=get('start'),end=get('end');
-if(!name||!from||!to||!start||!end){toast('Please complete all fields before saving.');return;}
+if(!name||!from||!to||!start||!end){toast('Please complete every activity, or remove any unused ones before saving.');return;}
 updated.push({name,from,to,start,end});
 }
 day.items=updated;
