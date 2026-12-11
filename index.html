@@ -159,7 +159,7 @@ const selectedDay=routineDays[routineDay],dayEntries=impactEntriesForDay(routine
 const previousEntries=routineDay>0?impactEntriesForDay(routineDay-1):null,previousCo2=previousEntries===null?null:impactTotal(previousEntries);
 const weeklyEntries=journeyHistory.filter(x=>routineDays.some(d=>x.date===d.date+', 2026'));
 const weeklyCo2=impactTotal(weeklyEntries),weeklyCost=weeklyEntries.reduce((sum,x)=>sum+historyCostValue(x.cost),0);
-const previousWeekEntries=journeyHistory.filter(x=>{const m=x.date.match(/(\d{1,2}) November 2026$/);return m&&Number(m[1])>=16&&Number(m[1])<=22;});
+const previousWeekEntries=journeyHistory.filter(x=>{const m=x.date.match(/(\d{1,2}) November, 2026$/);return m&&Number(m[1])>=16&&Number(m[1])<=22;});
 const previousWeekCo2=impactTotal(previousWeekEntries);
 const dailyTotals=routineDays.map((d,i)=>impactTotal(impactEntriesForDay(i))),maxDaily=Math.max(0.01,...dailyTotals);
 const dayNames=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],dayNumbers=['23','24','25','26','27','28','29'];
